@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Utility Hub</title>
+
+<style>
+
+:root {
+
+  --bg: #0b1220;
+
+  --card: #1f2937;
+
+  --text: #ffffff;
+
+  --button: #334155;
+
+  --danger: #dc2626;
+
+  --good: #16a34a;
+
+}
+
+body.light {
+
+  --bg: #f3f4f6;
+
+  --card: #ffffff;
+
+  --text: #111827;
+
+  --button: #2563eb;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-size: 16px;
+
+}
+
+header {
+
+  text-align: center;
+
+  padding: 18px;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+}
+
+.screen {
+
+  display: none;
+
+  padding: 15px;
+
+}
+
+.screen.active {
+
+  display: block;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+button {
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: var(--button);
+
+  color: white;
+
+  padding: 15px;
+
+  font-size: 17px;
+
+  margin: 5px 0;
+
+  width: 100%;
+
+}
+
+.card {
+
+  background: var(--card);
+   border-radius: 18px;
+
+  padding: 16px;
+
+  margin-bottom: 15px;
+
+}
+
+.exit {
+
+  background: var(--danger);
+
+  margin-top: 15px;
+
+}
+
+.good {
+
+  background: var(--good);
+
+}
+
+input, textarea, select {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 13px;
+
+  border-radius: 12px;
+
+  border: none;
+
+  margin: 6px 0 12px;
+
+  font-size: 16px;
+
+}
+
+textarea {
+
+  min-height: 130px;
+
+}
+
+.item {
+
+  background: rgba(255,255,255,0.08);
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  margin: 8px 0;
+
+}
+
+.row {
+
+  display: flex;
+
+  gap: 8px;
+
+}
+
+.row button {
+
+  flex: 1;
+
+}
+
+#clockDisplay {
+
+  font-size: 44px;
+
+  text-align: center;
+
+  margin: 30px 0;
+
+}
+
+.calc-display {
+
+  font-size: 30px;
+
+  text-align: right;
+
+  margin-bottom: 12px;
+
+}
+
+.small {
+
+  opacity: 0.8;
+
+  font-size: 14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>Utility Hub</header>
+
+<div id="home" class="screen active">
+
+  <div class="grid">
+
+    <button onclick="openScreen('calculator')">Calculator</button>
+
+    <button onclick="openScreen('clock')">Clock</button>
+
+    <button onclick="openScreen('weather')">Weather</button>
+
+    <button onclick="openScreen('todo')">To-Do</button>
+
+    <button onclick="openScreen('notes')">Notes</button>
+
+    <button onclick="openScreen('journal')">Journal</button>
+
+    <button onclick="openScreen('shopping')">Shopping List</button>
+
+    <button onclick="openScreen('share')">Share App</button>
+
+    <button onclick="openScreen('settings')">Settings</button>
+
+  </div>
+
+</div>
+
+<div id="calculator" class="screen">
+
+  <div class="card">
+
+    <h2>Calculator</h2>
+
+    <input id="calcDisplay" class="calc-display" readonly>
+
+    <div class="grid">
+
+      <button onclick="calcAdd('7')">7</button>
+
+      <button onclick="calcAdd('8')">8</button>
+
+      <button onclick="calcAdd('9')">9</button>
+
+      <button onclick="calcAdd('/')">÷</button>
+
+      <button onclick="calcAdd('4')">4</button>
+
+      <button onclick="calcAdd('5')">5</button>
+
+      <button onclick="calcAdd('6')">6</button>
+
+      <button onclick="calcAdd('*')">×</button>
+
+      <button onclick="calcAdd('1')">1</button>
+
+      <button onclick="calcAdd('2')">2</button>
+
+      <button onclick="calcAdd('3')">3</button>
+
+      <button onclick="calcAdd('-')">−</button>
+
+      <button onclick="calcAdd('0')">0</button>
+
+      <button onclick="calcAdd('.')">.</button>
+
+      <button onclick="calcEquals()">=</button>
+
+      <button onclick="calcAdd('+')">+</button>
+
+    </div>
+
+    <button onclick="calcClear()">Clear</button>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="clock" class="screen">
+
+  <div class="card">
+
+    <h2>Clock</h2>
+
+    <div id="clockDisplay"></div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="weather" class="screen">
+
+  <div class="card">
+
+    <h2>Weather</h2>
+
+    <div id="weatherBox">Loading weather...</div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+ </div>
+
+<div id="todo" class="screen">
+
+  <div class="card">
+
+    <h2>To-Do</h2>
+
+    <input id="todoInput" placeholder="Add a task">
+
+    <button onclick="addTodo()">Add Task</button>
+
+    <input id="todoSearch" placeholder="Search tasks" oninput="renderTodos()">
+
+    <button onclick="resetTodos()">Reset All Ticks</button>
+
+    <div id="todoList"></div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="notes" class="screen">
+
+  <div class="card">
+
+    <h2>Notes</h2>
+
+    <input id="noteTitle" placeholder="Note title">
+
+    <textarea id="noteText" placeholder="Write your note here"></textarea>
+
+    <div id="noteCount" class="small">0 characters</div>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <input id="noteSearch" placeholder="Search notes" oninput="renderNotes()">
+
+    <button onclick="exportNotes()">Export Notes</button>
+
+    <div id="notesList"></div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+ <div id="journal" class="screen">
+
+  <div class="card">
+
+    <h2>Journal</h2>
+
+    <input id="journalTitle" placeholder="Entry title">
+
+    <textarea id="journalText" placeholder="Write your journal entry"></textarea>
+
+    <button onclick="saveJournal()">Save Entry</button>
+
+    <input id="journalSearch" placeholder="Search journal" oninput="renderJournal()">
+
+    <button onclick="exportJournal()">Export Journal</button>
+
+    <div id="journalList"></div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="shopping" class="screen">
+
+  <div class="card">
+
+    <h2>Shopping List</h2>
+
+    <input id="shoppingInput" placeholder="Add shopping item">
+
+    <button onclick="addShopping()">Add Item</button>
+
+    <input id="shoppingSearch" placeholder="Search shopping list" oninput="renderShopping()">
+
+    <div id="shoppingList"></div>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="share" class="screen">
+
+  <div class="card">
+
+    <h2>Share App</h2>
+
+    <p>Share this app with someone else.</p>
+
+    <button onclick="shareApp()">Share App</button>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<div id="settings" class="screen">
+
+  <div class="card">
+
+    <h2>Settings</h2>
+
+    <label>Theme</label>
+
+    <select id="settingTheme">
+
+      <option value="dark">Dark</option>
+
+      <option value="light">Light</option>
+
+    </select>
+
+    <label>Font Size</label>
+
+    <select id="settingFont">
+
+      <option value="14">Small</option>
+
+      <option value="16">Medium</option>
+
+      <option value="20">Large</option>
+
+      <option value="24">Extra Large</option>
+
+    </select>
+
+    <label>Clock Format</label>
+
+    <select id="settingClock">
+
+      <option value="24">24 Hour</option>
+
+      <option value="12">12 Hour</option>
+
+    </select>
+
+    <label>Weather Units</label>
+
+    <select id="settingUnits">
+
+      <option value="celsius">Celsius</option>
+
+      <option value="fahrenheit">Fahrenheit</option>
+
+    </select>
+
+    <label>Sound Pack</label>
+
+    <select id="settingSound">
+
+      <option value="soft">Soft</option>
+
+      <option value="pop">Pop</option>
+
+      <option value="retro">Retro</option>
+
+      <option value="silent">Silent</option>
+
+    </select>
+
+    <label>Confirm Before Resetting To-Do</label>
+
+    <select id="settingConfirm">
+
+      <option value="yes">Yes</option>
+
+      <option value="no">No</option>
+
+    </select>
+
+    <button onclick="saveSettings()">Save Settings</button>
+
+    <button class="exit" onclick="goHome()">Exit</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let currentNoteId = null;
+
+let currentJournalId = null;
+
+function getSettings() {
+
+  return JSON.parse(localStorage.getItem("settings") || "{}");
+
+}
+
+function sound(type = "button") {
+
+  const settings = getSettings();
+
+  const pack = settings.sound || "soft";
+
+  if (pack === "silent") return;
+
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const osc = ctx.createOscillator();
+
+  const gain = ctx.createGain();
+
+  osc.connect(gain);
+
+  gain.connect(ctx.destination);
+
+  let freq = 500;
+
+  if (pack === "soft") freq = type === "save" ? 650 : 480;
+
+  if (pack === "pop") freq = type === "complete" ? 900 : 750;
+
+  if (pack === "retro") freq = type === "nav" ? 260 : 340;
+
+  osc.frequency.value = freq;
+
+  osc.type = pack === "retro" ? "square" : "sine";
+
+  osc.start();
+
+  gain.gain.setValueAtTime(0.08, ctx.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+
+  osc.stop(ctx.currentTime + 0.12);
+
+}
+
+function openScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  sound("nav");
+
+  if (id === "weather") loadWeather();
+
+}
+
+function goHome() {
+
+  openScreen("home");
+
+}
+
+function saveData(key, value) {
+
+  localStorage.setItem(key, JSON.stringify(value));
+
+}
+
+function loadData(key) {
+
+  return JSON.parse(localStorage.getItem(key) || "[]");
+
+}
+
+function updateClock() {
+
+  const settings = getSettings();
+
+  const hour12 = settings.clock === "12";
+
+  document.getElementById("clockDisplay").textContent =
+
+    new Date().toLocaleTimeString([], { hour12 });
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+async function loadWeather() {
+
+  const box = document.getElementById("weatherBox");
+
+  const settings = getSettings();
+
+  const unit = settings.units || "celsius";
+
+  box.innerHTML = "Getting your weather...";
+
+  if (!navigator.geolocation) {
+
+    box.innerHTML = "Geolocation is not supported.";
+
+    return;
+
+  }
+
+  navigator.geolocation.getCurrentPosition(async pos => {
+
+    try {
+
+      const lat = pos.coords.latitude;
+
+      const lon = pos.coords.longitude;
+
+      const tempUnit = unit === "fahrenheit" ? "fahrenheit" : "celsius";
+
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&temperature_unit=${tempUnit}`;
+
+      const res = await fetch(url);
+
+      const data = await res.json();
+
+      const c = data.current;
+
+      box.innerHTML = `
+
+        <p><b>Temperature:</b> ${c.temperature_2m}°${unit === "fahrenheit" ? "F" : "C"}</p>
+
+        <p><b>Condition:</b> ${weatherName(c.weather_code)}</p>
+
+        <p><b>Wind Speed:</b> ${c.wind_speed_10m} km/h</p>
+
+        <p><b>Humidity:</b> ${c.relative_humidity_2m}%</p>
+
+        <p><b>Feels Like:</b> ${c.apparent_temperature}°${unit === "fahrenheit" ? "F" : "C"}</p>
+
+      `;
+
+    } catch {
+
+      box.innerHTML = "Weather could not load.";
+
+    }
+
+  }, () => {
+
+    box.innerHTML = "Please allow location to use weather.";
+
+  });
+
+}
+
+function weatherName(code) {
+
+  const map = {
+
+    0: "Clear sky",
+
+    1: "Mainly clear",
+
+    2: "Partly cloudy",
+
+    3: "Cloudy",
+
+    45: "Fog",
+
+    48: "Freezing fog",
+
+    51: "Light drizzle",
+
+    53: "Drizzle",
+
+    55: "Heavy drizzle",
+
+    61: "Light rain",
+
+    63: "Rain",
+
+    65: "Heavy rain",
+
+    71: "Light snow",
+
+    73: "Snow",
+
+    75: "Heavy snow",
+
+    80: "Rain showers",
+
+    95: "Thunderstorm"
+
+  };
+
+  return map[code] || "Unknown";
+
+}
+
+function calcAdd(v) {
+
+  document.getElementById("calcDisplay").value += v;
+
+  sound("button");
+
+}
+
+function calcClear() {
+
+  document.getElementById("calcDisplay").value = "";
+
+  sound("button");
+
+}
+
+function calcEquals() {
+
+  const display = document.getElementById("calcDisplay");
+
+  try {
+
+    display.value = Function("return " + display.value)();
+
+    sound("complete");
+
+  } catch {
+
+    display.value = "Error";
+
+  }
+
+}
+
+function addTodo() {
+
+  const input = document.getElementById("todoInput");
+
+  if (!input.value.trim()) return;
+
+  const todos = loadData("todos");
+
+  todos.push({
+
+    id: Date.now(),
+
+    text: input.value.trim(),
+
+    done: false,
+
+    completedAt: null
+
+  });
+
+  saveData("todos", todos);
+
+  input.value = "";
+
+  renderTodos();
+
+  sound("save");
+
+}
+
+function renderTodos() {
+
+  const list = document.getElementById("todoList");
+
+  const search = document.getElementById("todoSearch").value.toLowerCase();
+
+  const todos = loadData("todos");
+
+  const activeTasks = todos.filter(t =>
+
+    !t.done && t.text.toLowerCase().includes(search)
+
+  );
+
+  const completedTasks = todos.filter(t =>
+
+    t.done && t.text.toLowerCase().includes(search)
+
+  );
+
+  list.innerHTML = "";
+
+  activeTasks.forEach(t => {
+
+    const div = document.createElement("div");
+
+    div.className = "item";
+
+    div.innerHTML = `
+
+      <p>${t.text}</p>
+
+      <div class="row">
+
+        <button onclick="toggleTodo(${t.id})">Mark as Done</button>
+
+        <button class="exit" onclick="deleteTodo(${t.id})">Delete</button>
+
+      </div>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+  if (completedTasks.length > 0) {
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = "Completed Tasks";
+
+    list.appendChild(heading);
+
+    completedTasks.forEach(t => {
+
+      const div = document.createElement("div");
+
+      div.className = "item";
+
+      div.innerHTML = `
+
+        <p>Done: ${t.text}</p>
+
+        <p class="small">Completed at ${t.completedAt || "unknown time"}</p>
+
+        <div class="row">
+
+          <button onclick="toggleTodo(${t.id})">Undo</button>
+
+          <button class="exit" onclick="deleteTodo(${t.id})">Delete</button>
+
+        </div>
+
+      `;
+
+      list.appendChild(div);
+
+    });
+
+    const clearBtn = document.createElement("button");
+
+    clearBtn.className = "exit";
+
+    clearBtn.textContent = "Clear Completed Tasks";
+
+    clearBtn.onclick = clearCompletedTasks;
+
+    list.appendChild(clearBtn);
+
+  }
+
+}
+
+function toggleTodo(id) {
+
+  const todos = loadData("todos");
+
+  const item = todos.find(t => t.id === id);
+
+  if (item) {
+
+    item.done = !item.done;
+
+    item.completedAt = item.done ? new Date().toLocaleString() : null;
+
+  }
+
+  saveData("todos", todos);
+
+  renderTodos();
+
+  if (item && item.done) {
+
+    alert("Task completed: " + item.text);
+
+    sound("complete");
+
+  } else {
+
+    sound("button");
+
+  }
+
+}
+
+function deleteTodo(id) {
+
+  saveData("todos", loadData("todos").filter(t => t.id !== id));
+
+  renderTodos();
+
+  sound("button");
+
+}
+
+function resetTodos() {
+
+  const settings = getSettings();
+
+  if (settings.confirm !== "no" && !confirm("Reset all ticks?")) return;
+
+  const todos = loadData("todos").map(t => ({
+
+    ...t,
+
+    done: false,
+
+    completedAt: null
+
+  }));
+
+  saveData("todos", todos);
+
+  renderTodos();
+
+  sound("button");
+
+}
+
+function clearCompletedTasks() {
+
+  if (!confirm("Clear completed tasks?")) return;
+
+  const todos = loadData("todos").filter(t => !t.done);
+
+  saveData("todos", todos);
+
+  renderTodos();
+
+  sound("button");
+
+}
+
+function saveNote() {
+
+  const title = document.getElementById("noteTitle").value.trim() || "Untitled Note";
+
+  const text = document.getElementById("noteText").value;
+
+  const notes = loadData("notes");
+
+  if (currentNoteId) {
+
+    const note = notes.find(n => n.id === currentNoteId);
+
+    note.title = title;
+
+    note.text = text;
+
+    note.updated = new Date().toLocaleString();
+
+  } else {
+
+    notes.push({ id: Date.now(), title, text, updated: new Date().toLocaleString() });
+
+  }
+
+  saveData("notes", notes);
+
+  currentNoteId = null;
+
+  document.getElementById("noteTitle").value = "";
+
+  document.getElementById("noteText").value = "";
+
+  updateNoteCount();
+
+  renderNotes();
+
+  sound("save");
+
+}
+
+function renderNotes() {
+
+  const list = document.getElementById("notesList");
+
+  const search = document.getElementById("noteSearch").value.toLowerCase();
+
+  const notes = loadData("notes").filter(n =>
+
+    n.title.toLowerCase().includes(search) || n.text.toLowerCase().includes(search)
+
+  );
+
+  list.innerHTML = "";
+
+  notes.forEach(n => {
+
+    const div = document.createElement("div");
+
+    div.className = "item";
+
+    div.innerHTML = `
+
+      <h3>${n.title}</h3>
+
+      <p class="small">${n.updated}</p>
+
+      <p>${n.text.slice(0, 80)}${n.text.length > 80 ? "..." : ""}</p>
+
+      <div class="row">
+
+        <button onclick="editNote(${n.id})">Edit</button>
+
+        <button class="exit" onclick="deleteNote(${n.id})">Delete</button>
+
+      </div>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+function editNote(id) {
+
+  const note = loadData("notes").find(n => n.id === id);
+
+  currentNoteId = id;
+
+  document.getElementById("noteTitle").value = note.title;
+
+  document.getElementById("noteText").value = note.text;
+
+  updateNoteCount();
+
+  sound("button");
+
+}
+
+function deleteNote(id) {
+
+  saveData("notes", loadData("notes").filter(n => n.id !== id));
+
+  renderNotes();
+
+  sound("button");
+
+}
+
+function updateNoteCount() {
+
+  document.getElementById("noteCount").textContent =
+
+    document.getElementById("noteText").value.length + " characters";
+
+}
+ document.getElementById("noteText").addEventListener("input", updateNoteCount);
+
+function saveJournal() {
+
+  const title = document.getElementById("journalTitle").value.trim() || "Journal Entry";
+
+  const text = document.getElementById("journalText").value;
+
+  const entries = loadData("journal");
+
+  if (currentJournalId) {
+
+    const entry = entries.find(e => e.id === currentJournalId);
+
+    entry.title = title;
+
+    entry.text = text;
+
+    entry.date = new Date().toLocaleString();
+
+  } else {
+
+    entries.push({ id: Date.now(), title, text, date: new Date().toLocaleString() });
+
+  }
+
+  saveData("journal", entries);
+
+  currentJournalId = null;
+
+  document.getElementById("journalTitle").value = "";
+
+  document.getElementById("journalText").value = "";
+
+  renderJournal();
+
+  sound("save");
+
+}
+
+function renderJournal() {
+
+  const list = document.getElementById("journalList");
+
+  const search = document.getElementById("journalSearch").value.toLowerCase();
+
+  const entries = loadData("journal").filter(e =>
+
+    e.title.toLowerCase().includes(search) || e.text.toLowerCase().includes(search)
+
+  );
+
+  list.innerHTML = "";
+
+  entries.forEach(e => {
+
+    const div = document.createElement("div");
+
+    div.className = "item";
+
+    div.innerHTML = `
+
+      <h3>${e.title}</h3>
+
+      <p class="small">${e.date}</p>
+
+      <p>${e.text.slice(0, 100)}${e.text.length > 100 ? "..." : ""}</p>
+
+      <div class="row">
+
+        <button onclick="editJournal(${e.id})">Edit</button>
+
+        <button class="exit" onclick="deleteJournal(${e.id})">Delete</button>
+
+      </div>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+function editJournal(id) {
+
+  const entry = loadData("journal").find(e => e.id === id);
+
+  currentJournalId = id;
+
+  document.getElementById("journalTitle").value = entry.title;
+
+  document.getElementById("journalText").value = entry.text;
+
+  sound("button");
+
+}
+
+function deleteJournal(id) {
+
+  saveData("journal", loadData("journal").filter(e => e.id !== id)); 
+  renderJournal();
+
+  sound("button");
+
+}
+
+function addShopping() {
+
+  const input = document.getElementById("shoppingInput");
+
+  if (!input.value.trim()) return;
+
+  const items = loadData("shopping");
+
+  items.push({ id: Date.now(), text: input.value.trim() });
+
+  saveData("shopping", items);
+
+  input.value = "";
+
+  renderShopping();
+
+  sound("save");
+
+}
+
+function renderShopping() {
+
+  const list = document.getElementById("shoppingList");
+
+  const search = document.getElementById("shoppingSearch").value.toLowerCase();
+
+  const items = loadData("shopping").filter(i => i.text.toLowerCase().includes(search));
+
+  list.innerHTML = "";
+
+  items.forEach(i => {
+
+    const div = document.createElement("div");
+
+    div.className = "item";
+
+    div.innerHTML = `
+
+      <p>${i.text}</p>
+
+      <button onclick="completeShopping(${i.id})">Tick Off</button>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+function completeShopping(id) {
+
+  saveData("shopping", loadData("shopping").filter(i => i.id !== id));
+
+  renderShopping();
+
+  alert("Shopping item ticked off");
+
+  sound("complete");
+
+}
+
+function exportNotes() {
+
+  const notes = loadData("notes").map(n => `${n.title}\n${n.updated}\n${n.text}`).join("\n\n---\n\n");
+
+  downloadText("notes.txt", notes);
+
+  sound("complete");
+
+}
+
+function exportJournal() {
+
+  const entries = loadData("journal").map(e => `${e.title}\n${e.date}\n${e.text}`).join("\n\n---\n\n");
+
+  downloadText("journal.txt", entries);
+
+  sound("complete");
+
+}
+
+function downloadText(filename, text) {
+
+  const blob = new Blob([text], { type: "text/plain" });
+
+  const a = document.createElement("a");
+
+  a.href = URL.createObjectURL(blob);
+
+  a.download = filename;
+
+  a.click();
+
+}
+
+function shareApp() {
+
+  sound("button");
+
+  if (navigator.share) {
+
+    navigator.share({
+
+      title: "Utility Hub",
+
+      text: "Try my Utility Hub app",
+
+      url: location.href
+
+    });
+
+  } else {
+
+    navigator.clipboard.writeText(location.href);
+
+    alert("App link copied");
+
+  }
+
+}
+
+function saveSettings() {
+
+  const settings = {
+
+    theme: document.getElementById("settingTheme").value,
+
+    font: document.getElementById("settingFont").value,
+
+    clock: document.getElementById("settingClock").value,
+
+    units: document.getElementById("settingUnits").value,
+
+    sound: document.getElementById("settingSound").value,
+
+    confirm: document.getElementById("settingConfirm").value
+
+  };
+
+  localStorage.setItem("settings", JSON.stringify(settings));
+
+  applySettings();
+
+  sound("save");
+
+  alert("Settings saved");
+
+}
+
+function applySettings() {
+
+  const s = getSettings();
+
+  document.body.classList.toggle("light", s.theme === "light");
+
+  document.body.style.fontSize = (s.font || 16) + "px";
+
+  document.getElementById("settingTheme").value = s.theme || "dark";
+
+  document.getElementById("settingFont").value = s.font || "16";
+
+  document.getElementById("settingClock").value = s.clock || "24";
+
+  document.getElementById("settingUnits").value = s.units || "celsius";
+
+  document.getElementById("settingSound").value = s.sound || "soft";
+
+  document.getElementById("settingConfirm").value = s.confirm || "yes";
+
+}
+
+applySettings();
+
+renderTodos();
+
+renderNotes();
+
+renderJournal();
+
+renderShopping();
+
+loadWeather();
+
+</script>
+
+</body>
+
+</html>
